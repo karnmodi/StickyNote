@@ -1,0 +1,25 @@
+# orch config for StickyNote (a vanilla-JS PWA with no build step and no test suite).
+# The only automated gate is a syntax check of every tracked .js file.
+test: git ls-files '*.js' | xargs -n1 node --check
+default_branch: main
+branch_prefix: agent/
+max_retries: 2
+max_review_rounds: 2
+step_timeout_sec: 900
+allowed_tools: [Read, Edit, Write, Glob, Grep, "Bash(git *)", "Bash(node *)"]
+budget:
+  card_tokens: 150000
+review:
+  skip_if:
+    paths: ["**/*.md", "**/*.png"]
+    max_lines: 0
+push: true
+open_pr: true
+sandbox: false
+profiles:
+  model_ladder: [haiku, sonnet, opus]
+  escalate: true
+  # service worker and manifest affect every installed copy of the app: manual mode, git-only Bash, always reviewed
+  strict_paths: ["sw.js", "manifest.webmanifest"]
+  skills:
+    build: [not-installed]
