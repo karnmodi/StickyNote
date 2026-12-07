@@ -52,6 +52,17 @@ export function renderSidebar(root, state) {
     if (n.folderId) perFolder.set(n.folderId, (perFolder.get(n.folderId) || 0) + 1);
   }
 
+  root.appendChild(
+    el("div", { class: "sidebar-header" }, [
+      el("span", { class: "sidebar-title" }, "Folders"),
+      el(
+        "span",
+        { class: "sidebar-header-count", "aria-label": "Total notes" },
+        String(state.notes.length),
+      ),
+    ]),
+  );
+
   const list = el("div", { class: "sidebar-list" });
 
   list.appendChild(
