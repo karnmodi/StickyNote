@@ -1,6 +1,6 @@
 .app-shell {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 56px 1fr;
   grid-template-rows: auto 1fr;
   grid-template-areas:
     "toolbar toolbar"
@@ -68,13 +68,46 @@
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  padding: 14px 10px 12px;
+  padding: 14px 8px 12px;
   gap: 8px;
-  position: sticky;
+  position: fixed;
   top: 56px;
-  align-self: start;
-  max-height: calc(100vh - 56px);
+  bottom: 0;
+  left: 0;
+  width: 56px;
+  overflow-x: hidden;
   overflow-y: auto;
+  z-index: 90;
+  transition: width 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sidebar:hover,
+.sidebar:focus-within {
+  width: 240px;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Collapsed rail: icon-only. Elements are hidden with display:none (or
+   zero width for the input) rather than visibility so focus-within works. */
+.sidebar:not(:hover):not(:focus-within) .sidebar-title,
+.sidebar:not(:hover):not(:focus-within) .sidebar-header-count,
+.sidebar:not(:hover):not(:focus-within) .sidebar-label,
+.sidebar:not(:hover):not(:focus-within) .sidebar-count,
+.sidebar:not(:hover):not(:focus-within) .sidebar-help {
+  display: none;
+}
+
+.sidebar:not(:hover):not(:focus-within) .sidebar-new-input {
+  flex: 0 0 0;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+.sidebar:not(:hover):not(:focus-within) .sidebar-item,
+.sidebar:not(:hover):not(:focus-within) .sidebar-new {
+  justify-content: center;
 }
 
 .sidebar-header {
@@ -262,10 +295,36 @@ main#board {
       "sidebar"
       "main";
   }
-  .sidebar {
-    max-height: none;
+  .sidebar,
+  .sidebar:hover,
+  .sidebar:focus-within {
     position: static;
+    width: auto;
+    overflow-x: visible;
+    box-shadow: none;
+    transition: none;
+    padding: 14px 10px 12px;
     border-right: none;
     border-bottom: 1px solid var(--border);
+  }
+  /* No collapsed rail on mobile: always show labels, counts and title. */
+  .sidebar:not(:hover):not(:focus-within) .sidebar-title,
+  .sidebar:not(:hover):not(:focus-within) .sidebar-label,
+  .sidebar:not(:hover):not(:focus-within) .sidebar-header-count,
+  .sidebar:not(:hover):not(:focus-within) .sidebar-count {
+    display: inline;
+  }
+  .sidebar:not(:hover):not(:focus-within) .sidebar-help {
+    display: flex;
+  }
+  .sidebar:not(:hover):not(:focus-within) .sidebar-new-input {
+    flex: 1;
+    width: auto;
+    padding: 4px 0;
+    opacity: 1;
+  }
+  .sidebar:not(:hover):not(:focus-within) .sidebar-item,
+  .sidebar:not(:hover):not(:focus-within) .sidebar-new {
+    justify-content: flex-start;
   }
 }
