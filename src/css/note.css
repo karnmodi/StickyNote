@@ -210,6 +210,11 @@
   font-size: 11px;
   color: rgba(0, 0, 0, 0.6);
 }
+.note-charcount {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-left: auto;
+}
 
 .note-folder,
 .note-due {
