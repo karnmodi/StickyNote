@@ -88,7 +88,14 @@ export function renderSidebar(root, state) {
   const header = el(
     "div",
     { class: "sidebar-header" },
-    [el("span", { class: "sidebar-title" }, "Folders")],
+    [
+      el("span", { class: "sidebar-title" }, "Folders"),
+      el(
+        "span",
+        { class: "sidebar-header-count", "aria-label": "Total notes" },
+        String(counts.all),
+      ),
+    ],
   );
   root.appendChild(header);
 

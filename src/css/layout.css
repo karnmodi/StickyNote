@@ -148,6 +148,14 @@
   border-radius: 999px;
 }
 
+.sidebar-header-count {
+  font-size: 11px;
+  color: var(--fg-muted);
+  background: var(--bg);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
 .sidebar-item.active .sidebar-count {
   color: var(--accent-fg);
   background: rgba(255, 255, 255, 0.2);
