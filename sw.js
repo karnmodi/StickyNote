@@ -1,4 +1,4 @@
-const CACHE = "stickynote-v4-shell";
+const CACHE = "stickynote-v5-shell";
 const SHELL = [
   "./",
   "./index.html",
