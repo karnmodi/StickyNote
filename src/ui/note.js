@@ -124,6 +124,7 @@ export function renderNote(note, { boardEl, archived = false, folders = [] }) {
   textarea.value = note.encrypted ? "🔒 Encrypted — unlock to view" : note.content;
   if (note.encrypted) textarea.disabled = true;
 
+  let updateCount = () => {};
   textarea.addEventListener("input", () => {
     if (note.encrypted) return;
     updateNote(note.id, { content: textarea.value }, { silent: true });
@@ -144,6 +145,7 @@ export function renderNote(note, { boardEl, archived = false, folders = [] }) {
     const idx = parseInt(cb.dataset.checkIndex, 10);
     const next = toggleChecklistItem(textarea.value, idx);
     textarea.value = next;
+    updateCount();
     updateNote(note.id, { content: next });
   });
 
@@ -172,6 +174,15 @@ export function renderNote(note, { boardEl, archived = false, folders = [] }) {
     dueEl.appendChild(icon("clock"));
     dueEl.appendChild(el("span", {}, new Date(note.dueAt).toLocaleString()));
     meta.appendChild(dueEl);
+  }
+  if (!note.encrypted) {
+    const count = el("span", { class: "note-charcount" });
+    updateCount = () => {
+      count.textContent = `${textarea.value.length} chars`;
+    };
+    updateCount();
+    textarea.addEventListener("input", updateCount);
+    meta.appendChild(count);
   }
 
   const footer = el("div", { class: "note-footer" }, [tagsRow, meta]);
