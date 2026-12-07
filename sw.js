@@ -1,3 +1,4 @@
+// cache policy: network-first for HTML, cache-first for assets
 const CACHE = "stickynote-v4-shell";
 const SHELL = [
   "./",
