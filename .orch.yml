@@ -15,7 +15,7 @@ review:
     max_lines: 0
 push: true
 open_pr: true
-sandbox: false
+sandbox: true
 profiles:
   model_ladder: [haiku, sonnet, opus]
   escalate: true
