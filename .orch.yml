@@ -23,3 +23,8 @@ profiles:
   strict_paths: ["sw.js", "manifest.webmanifest"]
   skills:
     build: [not-installed]
+
+# publish each card as a public preview at /<repo>/<card>/ while it waits in Approve
+preview:
+  static: "."
+  ttl_hours: 72
