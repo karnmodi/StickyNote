@@ -22,3 +22,10 @@
 - `reminders.js` — Requests notification permission and runs a periodic timer that fires browser notifications for notes whose due time has passed.
 - `search.js` — Filters notes by search text and tag, sorts them by the chosen order, and collects the set of unique tags.
 - `shortcuts.js` — Installs global keyboard shortcuts for undo/redo, composing, searching, theme switching, opening, pinning, deleting and navigating between note cards.
+
+## Utilities
+
+- `debounce.js` — Wraps a function so it only runs after calls stop for a given delay, with a `cancel` method to drop a pending call.
+- `dom.js` — Provides an `el` helper that creates DOM elements from tag, props and children, plus a `clear` helper that removes all child nodes.
+- `sanitize.js` — Escapes HTML special characters and restricts URLs to safe schemes (http, https, mailto, anchors and relative paths).
+- `uuid.js` — Generates a v4 UUID using `crypto.randomUUID` when available, falling back to random bytes from `getRandomValues`.
